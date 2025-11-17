@@ -1,4 +1,12 @@
 def generate_square_path(center, initial_side_length, expansion_step, num_squares, step):
+
+
+
+    # Center - Coordinate where payload lands
+    # initial_side_length - Side length of the innermost square (meters)
+    # expansion_step - Increase in side length for each subsequent square (meters)
+    # num_squares - Total number of squares to generate
+    # step - Distance between each look-ahead point on the path (tune based on desired path - can be feedback controlled bsaed on SLAM readings) 
     cx, cy = center
     points = []
     
@@ -47,7 +55,7 @@ def generate_square_path(center, initial_side_length, expansion_step, num_square
                 if not points or (px, py) != points[-1]:
                     points.append((px, py))
         
-        # Update last position (ends at bottom-left corner)
+        # Update last position (ends at bottom-left corner which is intial start)
         last_x, last_y = x_start, y_start
 
     return points
@@ -61,6 +69,6 @@ path_points = generate_square_path(
     step=0.5
 )
 
-# Print points for Desmos
+# Print points for Desmos Testing
 for x, y in path_points:
     print(f"({x}, {y})")
